@@ -2,342 +2,297 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ============================================================
-   CSS VARIABLES — Dark & Light Theme
-   ============================================================ */
+/* ================================================================
+   THEME TOKENS — light is the default, .dark on <html> switches.
+   ================================================================ */
 :root {
-  /* Light Theme */
-  --bg-primary: #f8fafc;
-  --bg-secondary: #f1f5f9;
-  --bg-card: #ffffff;
-  --bg-card-hover: #f8fafc;
-  --border-color: #e2e8f0;
-  --border-hover: #cbd5e1;
-  --text-primary: #0f172a;
-  --text-secondary: #475569;
-  --text-muted: #94a3b8;
-  --sidebar-bg: #ffffff;
-  --sidebar-border: #e2e8f0;
-  --header-bg: rgba(248, 250, 252, 0.9);
-  --input-bg: #f1f5f9;
-  --input-border: #cbd5e1;
-  --modal-bg: #ffffff;
-  --hover-bg: #f1f5f9;
+  color-scheme: light;
+  --bg: #f4f6f5;
+  --surface: #ffffff;
+  --surface-2: #f1f4f3;
+  --surface-3: #e7ecea;
+  --border: #dde3e1;
+  --border-strong: #c5cecb;
+  --text: #0f1b17;
+  --text-2: #4a5a55;
+  --text-3: #6f7f7a;
+  --brand: #0b7a55;
+  --brand-hover: #09684a;
+  --brand-btn: #0b7a55;
+  --brand-btn-hover: #09684a;
+  --brand-soft: rgba(11, 122, 85, 0.1);
+  --ring: rgba(11, 122, 85, 0.35);
+  --overlay: rgba(10, 20, 17, 0.55);
+
+  /* chart roles (validated reference palette, light steps) */
+  --series-1: #257de0;
+  --series-2: #f47230;
+  --series-3: #00b894;
+  --series-4: #f2a600;
+  --series-5: #ee7fac;
+  --series-6: #008a17;
+  --grid: #e6ebe9;
 }
 
 .dark {
-  /* Dark Theme */
-  --bg-primary: #020617;
-  --bg-secondary: #0f172a;
-  --bg-card: rgba(15, 23, 42, 0.6);
-  --bg-card-hover: rgba(15, 23, 42, 0.8);
-  --border-color: rgba(51, 65, 85, 0.4);
-  --border-hover: rgba(71, 85, 105, 0.6);
-  --text-primary: #f8fafc;
-  --text-secondary: #94a3b8;
-  --text-muted: #475569;
-  --sidebar-bg: rgba(15, 23, 42, 0.95);
-  --sidebar-border: rgba(51, 65, 85, 0.5);
-  --header-bg: rgba(2, 6, 23, 0.9);
-  --input-bg: rgba(30, 41, 59, 0.5);
-  --input-border: rgba(71, 85, 105, 0.5);
-  --modal-bg: #0f172a;
-  --hover-bg: rgba(30, 41, 59, 0.3);
-}
+  color-scheme: dark;
+  --bg: #0b1210;
+  --surface: #121b18;
+  --surface-2: #17221f;
+  --surface-3: #1f2c28;
+  --border: #24332e;
+  --border-strong: #33463f;
+  --text: #eef3f1;
+  --text-2: #a7b6b1;
+  --text-3: #7f908a;
+  --brand: #19a774;
+  --brand-hover: #22bd85;
+  --brand-btn: #0c7b54;
+  --brand-btn-hover: #0e8a5f;
+  --brand-soft: rgba(25, 167, 116, 0.14);
+  --ring: rgba(34, 189, 133, 0.45);
+  --overlay: rgba(0, 0, 0, 0.65);
 
-/* ============================================================
-   BASE STYLES
-   ============================================================ */
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+  --series-1: #338ced;
+  --series-2: #e76624;
+  --series-3: #00a888;
+  --series-4: #d28e05;
+  --series-5: #e24d8b;
+  --series-6: #0aac23;
+  --grid: #22302b;
 }
 
 html {
-  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  background-color: var(--bg-primary);
-  color: var(--text-primary);
+  background: var(--bg);
+  color: var(--text);
   font-family:
-    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  transition:
-    background-color 0.3s ease,
-    color 0.3s ease;
+    ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: "tnum" 0;
 }
 
-/* ============================================================
-   SCROLLBAR — Clean and minimal
-   ============================================================ */
-::-webkit-scrollbar {
-  width: 4px;
-  height: 4px;
+.tabular {
+  font-variant-numeric: tabular-nums;
 }
 
-::-webkit-scrollbar-track {
-  background: transparent;
+:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+  border-radius: 6px;
 }
 
-::-webkit-scrollbar-thumb {
-  background: rgba(100, 116, 139, 0.3);
-  border-radius: 99px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(100, 116, 139, 0.5);
-}
-
-/* ============================================================
-   THEME-AWARE UTILITY CLASSES
-   (Use these instead of hardcoded slate-* colors)
-   ============================================================ */
-@layer utilities {
-  /* Backgrounds */
-  .bg-theme-primary {
-    background-color: var(--bg-primary);
-  }
-  .bg-theme-secondary {
-    background-color: var(--bg-secondary);
-  }
-  .bg-theme-card {
-    background-color: var(--bg-card);
-  }
-  .bg-theme-hover {
-    background-color: var(--hover-bg);
-  }
-  .bg-theme-input {
-    background-color: var(--input-bg);
-  }
-
-  /* Borders */
-  .border-theme {
-    border-color: var(--border-color);
-  }
-  .border-theme-hover {
-    border-color: var(--border-hover);
-  }
-  .border-theme-input {
-    border-color: var(--input-border);
-  }
-
-  /* Text */
-  .text-theme-primary {
-    color: var(--text-primary);
-  }
-  .text-theme-secondary {
-    color: var(--text-secondary);
-  }
-  .text-theme-muted {
-    color: var(--text-muted);
-  }
-
-  /* Sidebar & Header */
-  .bg-sidebar {
-    background-color: var(--sidebar-bg);
-  }
-  .border-sidebar {
-    border-color: var(--sidebar-border);
-  }
-  .bg-header {
-    background-color: var(--header-bg);
-  }
-
-  /* Modal */
-  .bg-modal {
-    background-color: var(--modal-bg);
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
   }
 }
 
-/* ============================================================
-   ANIMATIONS
-   ============================================================ */
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
+/* ================================================================
+   COMPONENT CLASSES
+   ================================================================ */
+@layer components {
+  .card {
+    @apply rounded-2xl border;
+    background: var(--surface);
+    border-color: var(--border);
   }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+  .card-pad {
+    @apply p-4 sm:p-5;
+  }
+
+  .section-title {
+    @apply text-sm font-semibold;
+    color: var(--text);
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 h-10 text-sm font-semibold
+      transition-colors disabled:cursor-not-allowed disabled:opacity-55 select-none whitespace-nowrap;
+  }
+  .btn-sm {
+    @apply h-8 px-3 text-xs rounded-lg;
+  }
+  .btn-lg {
+    @apply h-12 px-5 text-base;
+  }
+  .btn-icon {
+    @apply h-9 w-9 px-0;
+  }
+  .btn-primary {
+    background: var(--brand-btn);
+    color: #fff;
+  }
+  .btn-primary:not(:disabled):hover {
+    background: var(--brand-btn-hover);
+  }
+  .btn-secondary {
+    @apply border;
+    background: var(--surface);
+    border-color: var(--border-strong);
+    color: var(--text);
+  }
+  .btn-secondary:not(:disabled):hover {
+    background: var(--surface-2);
+  }
+  .btn-ghost {
+    color: var(--text-2);
+  }
+  .btn-ghost:not(:disabled):hover {
+    background: var(--surface-2);
+    color: var(--text);
+  }
+  .btn-danger {
+    @apply bg-red-600 text-white;
+  }
+  .btn-danger:not(:disabled):hover {
+    @apply bg-red-700;
+  }
+  .btn-warning {
+    @apply bg-amber-500 text-black;
+  }
+  .btn-warning:not(:disabled):hover {
+    @apply bg-amber-400;
+  }
+
+  .input {
+    @apply w-full rounded-xl border px-3 h-10 text-sm transition-colors;
+    background: var(--surface);
+    border-color: var(--border-strong);
+    color: var(--text);
+  }
+  textarea.input {
+    @apply h-auto py-2;
+  }
+  .input::placeholder {
+    color: var(--text-3);
+  }
+  .input:focus {
+    outline: none;
+    border-color: var(--brand);
+    box-shadow: 0 0 0 3px var(--ring);
+  }
+  .input[aria-invalid="true"] {
+    @apply border-red-500;
+  }
+  .input:disabled {
+    @apply opacity-60 cursor-not-allowed;
+  }
+  select.input {
+    @apply pr-8 appearance-none bg-no-repeat;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23889' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-position: right 0.6rem center;
+  }
+
+  .label {
+    @apply block text-xs font-semibold mb-1.5;
+    color: var(--text-2);
+  }
+  .hint {
+    @apply text-xs mt-1;
+    color: var(--text-3);
+  }
+  .field-error {
+    @apply text-xs mt-1 text-red-600 dark:text-red-400;
+  }
+
+  .muted {
+    color: var(--text-2);
+  }
+  .subtle {
+    color: var(--text-3);
+  }
+
+  .data-table {
+    @apply w-full text-sm;
+  }
+  .data-table th {
+    @apply text-left text-[11px] font-semibold uppercase tracking-wide px-3 py-2.5 whitespace-nowrap;
+    color: var(--text-3);
+    background: var(--surface-2);
+  }
+  .data-table td {
+    @apply px-3 py-3 align-middle;
+    border-top: 1px solid var(--border);
+  }
+  .data-table tbody tr:hover td {
+    background: var(--surface-2);
+  }
+  .data-table .num {
+    @apply text-right tabular-nums whitespace-nowrap;
+  }
+
+  .segmented {
+    @apply inline-flex rounded-xl border p-0.5 gap-0.5;
+    border-color: var(--border-strong);
+    background: var(--surface-2);
+  }
+  .segmented > button {
+    @apply rounded-[10px] px-3 h-8 text-xs font-semibold whitespace-nowrap;
+    color: var(--text-2);
+  }
+  .segmented > button[aria-pressed="true"],
+  .segmented > button[aria-selected="true"] {
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+  }
+
+  .choice {
+    @apply rounded-xl border px-3 py-2.5 text-sm font-medium text-left transition-colors;
+    border-color: var(--border-strong);
+    background: var(--surface);
+    color: var(--text);
+  }
+  .choice[aria-pressed="true"],
+  .choice[aria-checked="true"] {
+    border-color: var(--brand);
+    background: var(--brand-soft);
+    box-shadow: inset 0 0 0 1px var(--brand);
+  }
+
+  .skeleton {
+    @apply animate-pulse rounded-lg;
+    background: var(--surface-3);
   }
 }
 
-@keyframes fadeInScale {
-  from {
-    opacity: 0;
-    transform: scale(0.95);
+/* ================================================================
+   PRINT — only the receipt is printed.
+   ================================================================ */
+@media print {
+  @page {
+    size: 80mm auto;
+    margin: 4mm;
   }
-  to {
-    opacity: 1;
-    transform: scale(1);
+  html,
+  body {
+    background: #fff !important;
+    color: #000 !important;
   }
-}
-
-@keyframes slideInLeft {
-  from {
-    opacity: 0;
-    transform: translateX(-16px);
+  body * {
+    visibility: hidden;
   }
-  to {
-    opacity: 1;
-    transform: translateX(0);
+  .print-area,
+  .print-area * {
+    visibility: visible;
   }
-}
-
-@keyframes slideInRight {
-  from {
-    opacity: 0;
-    transform: translateX(16px);
+  .print-area {
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: 72mm;
+    border: none !important;
+    box-shadow: none !important;
+    background: #fff !important;
+    color: #000 !important;
   }
-  to {
-    opacity: 1;
-    transform: translateX(0);
+  .no-print {
+    display: none !important;
   }
-}
-
-@keyframes pulse-ring {
-  0% {
-    transform: scale(0.8);
-    opacity: 0.8;
-  }
-  100% {
-    transform: scale(2);
-    opacity: 0;
-  }
-}
-
-@layer utilities {
-  .animate-fade-in {
-    animation: fadeIn 0.3s ease forwards;
-  }
-  .animate-fade-in-scale {
-    animation: fadeInScale 0.2s ease forwards;
-  }
-  .animate-slide-in-left {
-    animation: slideInLeft 0.3s ease forwards;
-  }
-  .animate-slide-in-right {
-    animation: slideInRight 0.3s ease forwards;
-  }
-  .animate-pulse-ring {
-    animation: pulse-ring 1.5s ease-out infinite;
-  }
-}
-
-/* Stagger delays for list items */
-.stagger-1 {
-  animation-delay: 0.05s;
-}
-.stagger-2 {
-  animation-delay: 0.1s;
-}
-.stagger-3 {
-  animation-delay: 0.15s;
-}
-.stagger-4 {
-  animation-delay: 0.2s;
-}
-
-/* ============================================================
-   FORM INPUTS — Theme aware
-   ============================================================ */
-.input-theme {
-  width: 100%;
-  background-color: var(--input-bg);
-  border: 1px solid var(--input-border);
-  color: var(--text-primary);
-  border-radius: 0.75rem;
-  padding: 0.625rem 1rem;
-  font-size: 0.875rem;
-  outline: none;
-  transition:
-    border-color 0.2s ease,
-    box-shadow 0.2s ease;
-}
-
-.input-theme::placeholder {
-  color: var(--text-muted);
-}
-
-.input-theme:focus {
-  border-color: #3b82f6;
-  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
-}
-
-/* ============================================================
-   CARD — Theme aware
-   ============================================================ */
-.card-theme {
-  background-color: var(--bg-card);
-  border: 1px solid var(--border-color);
-  border-radius: 1rem;
-  transition:
-    border-color 0.2s ease,
-    background-color 0.2s ease;
-  backdrop-filter: blur(12px);
-}
-
-.card-theme:hover {
-  border-color: var(--border-hover);
-}
-
-/* ============================================================
-   MODAL OVERLAY
-   ============================================================ */
-.modal-overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.7);
-  backdrop-filter: blur(4px);
-  z-index: 50;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 1rem;
-  animation: fadeIn 0.15s ease forwards;
-}
-
-.modal-content {
-  background-color: var(--modal-bg);
-  border: 1px solid var(--border-color);
-  border-radius: 1.25rem;
-  width: 100%;
-  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
-  animation: fadeInScale 0.2s ease forwards;
-}
-
-/* ============================================================
-   SELECT — Fix dark mode default arrow color
-   ============================================================ */
-select {
-  background-color: var(--input-bg);
-  color: var(--text-primary);
-  border-color: var(--input-border);
-}
-
-select option {
-  background-color: var(--modal-bg);
-  color: var(--text-primary);
-}
-
-/* ============================================================
-   RECHARTS — Theme aware tooltips
-   ============================================================ */
-.recharts-tooltip-wrapper .recharts-default-tooltip {
-  background-color: var(--modal-bg) !important;
-  border-color: var(--border-color) !important;
-  border-radius: 0.75rem !important;
-  color: var(--text-primary) !important;
-}
-
-/* ============================================================
-   TRANSITIONS — Smooth everything
-   ============================================================ */
-a,
-button {
-  transition: all 0.2s ease;
 }
